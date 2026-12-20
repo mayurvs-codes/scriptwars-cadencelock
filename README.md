@@ -2,15 +2,17 @@
 
 Script Wars 2026 · Task 01 · Pure vanilla HTML, CSS and JavaScript. No libraries.
 
-**Live demo:** _add URL after deploy_  
-**Screenshots:** see `docs/` (enroll, unlock granted, unlock denied)
+**Live demo:** https://mayurvs-codes.github.io/scriptwars-cadencelock/  
+
+![Screenshot](docs/screenshot.png)
+
 
 ## What it does
 - **Enroll:** type a passphrase 3 times (Enter submits each run). The average gap between keys is saved in `localStorage`.
 - **Unlock:** type it again. The app compares the timing of every key gap against your profile and shows a similarity percentage.
 - **Tolerance slider:** sets how forgiving the unlock is. Required similarity is `100 - tolerance`.
 - **Cadence bars:** grey bar is the expected gap, coloured bar is yours (green close, amber off, red far).
-- **Input hygiene:** paste, cut, copy, drop and right-click are blocked. Held keys (`event.repeat`) are ignored. Caret moves and Ctrl shortcuts are blocked so the field is append-only.
+- **Input hygiene:** paste, cut, copy, drop and right-click are blocked. Held keys (`event.repeat`) are ignored. Caret moves and the clipboard/select-all/undo shortcuts are blocked so the field is append-only (browser zoom and reload still work).
 - **Optional extras:** Normalized rhythm mode (compares shape, ignores overall speed) and an attempt history of the last 5 tries.
 
 ## Files
