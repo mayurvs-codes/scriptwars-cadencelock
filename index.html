@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CadenceLock (Lite) — Keystroke Rhythm Authenticator</title>
+  <meta name="description" content="Unlock with how you type, not just what you type.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111'/%3E%3Crect x='3' y='6' width='2' height='7' fill='%23c6ff3d'/%3E%3Crect x='7' y='3' width='2' height='10' fill='%23c6ff3d'/%3E%3Crect x='11' y='8' width='2' height='5' fill='%23c6ff3d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Cadence<span>Lock</span></h1>
+      <p class="tag">Biometric-style keystroke rhythm authenticator</p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Mode">
+      <button role="tab" id="tab-enroll" aria-selected="true" aria-controls="panel-enroll">Enroll</button>
+      <button role="tab" id="tab-verify" aria-selected="false" aria-controls="panel-verify">Unlock</button>
+    </nav>
+
+    <section id="panel-enroll" role="tabpanel" aria-labelledby="tab-enroll">
+      <h2>1. Enroll your rhythm</h2>
+      <p class="hint">Type a passphrase (4+ characters) and press <kbd>Enter</kbd>. Repeat it exactly <strong>3 times</strong>. Your average timing between keys is saved in this browser.</p>
+      <form id="enroll-form" autocomplete="off">
+        <label for="enroll-input">Passphrase</label>
+        <input id="enroll-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. script wars 2026" aria-describedby="enroll-status">
+        <div class="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+        <output id="enroll-status" role="status" aria-live="polite">Run 1 of 3. Type your passphrase and press Enter.</output>
+        <div class="row">
+          <button type="button" id="enroll-reset">Start over</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="panel-verify" role="tabpanel" aria-labelledby="tab-verify" hidden>
+      <h2>2. Unlock</h2>
+      <p class="hint">Type your passphrase in your own rhythm and press <kbd>Enter</kbd>.</p>
+      <form id="verify-form" autocomplete="off">
+        <label for="verify-input">Passphrase</label>
+        <input id="verify-input" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type your passphrase" aria-describedby="verify-result">
+
+        <div class="controls">
+          <label for="tolerance">Tolerance <output id="tolerance-out" for="tolerance">30%</output></label>
+          <input id="tolerance" type="range" min="5" max="60" step="1" value="30" aria-describedby="tolerance-help">
+          <small id="tolerance-help">Higher tolerance = more forgiving. Needs <b id="required-out">70%</b> rhythm match to unlock.</small>
+
+          <label class="check"><input id="mode-normalized" type="checkbox"> Normalized rhythm mode <small>(ignore overall speed, compare shape only)</small></label>
+          <label class="check"><input id="show-text" type="checkbox"> Show characters</label>
+        </div>
+
+        <output id="verify-result" class="result idle" aria-live="assertive">Waiting for an attempt…</output>
+      </form>
+
+      <h3>Cadence bars <small>grey = expected, colour = yours</small></h3>
+      <div id="cadence" class="cadence" aria-label="Expected versus actual timing for each key gap" role="img"></div>
+
+      <h3>Attempt history <small>last 5</small></h3>
+      <ol id="history" class="history"><li class="empty">No attempts yet.</li></ol>
+      <div class="row">
+        <button type="button" id="clear-profile" class="danger">Delete saved profile</button>
+      </div>
+    </section>
+
+    <footer>Vanilla HTML · CSS · JS · <code>performance.now()</code> · Script Wars 2026</footer>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
