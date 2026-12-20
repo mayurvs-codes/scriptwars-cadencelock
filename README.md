@@ -4,7 +4,11 @@ Script Wars 2026 · Task 01 · Pure vanilla HTML, CSS and JavaScript. No librari
 
 **Live demo:** https://mayurvs-codes.github.io/scriptwars-cadencelock/  
 
-![Screenshot](docs/screenshot.png)
+**Screenshots** (live site, real typing rhythm):
+
+| Enroll | Unlock granted | Unlock denied |
+|---|---|---|
+| ![Enroll](docs/enroll.png) | ![Granted](docs/unlock-granted.png) | ![Denied](docs/unlock-denied.png) |
 
 
 ## What it does
